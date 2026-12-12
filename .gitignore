@@ -17,8 +17,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Netlify
-.netlify/
 
 # Block CSS source maps from production
 *.css.map

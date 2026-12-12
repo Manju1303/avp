@@ -1,18 +1,14 @@
-const CACHE_NAME = 'arockia-hospital-pwa-v1';
+const CACHE_NAME = 'arockia-hospital-pwa-v2';
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/style.css',
-  '/main.js',
+  '/style.css?v=3.2',
+  '/main.js?v=1.1',
   '/manifest.json',
   '/logo.jpeg',
   '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/maskable-512.png',
-  '/icons/apple-touch-icon.png',
-  '/icons/favicon-32.png',
-  '/icons/favicon-16.png'
+  '/icons/favicon-32.png'
 ];
 
 // 1. Service Worker Installation
