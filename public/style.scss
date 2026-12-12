@@ -29,8 +29,8 @@
   --border: #D4E3E0;
   --border-strong: #B8CECA;
 
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --radius-sm: 8px;
   --radius: 14px;
@@ -564,6 +564,17 @@ nav {
   color: #FFFFFF;
 }
 
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero-location-pill {
   display: inline-flex;
   align-items: center;
@@ -576,6 +587,7 @@ nav {
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 18px;
+  animation: heroFadeIn 0.55s var(--ease) both;
 }
 
 .hero-location-pill svg {
@@ -586,12 +598,13 @@ nav {
 
 .hero-content h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-size: clamp(2.15rem, 4vw, 3.45rem);
   font-weight: 800;
   color: #FFFFFF;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   margin-bottom: 16px;
+  animation: heroFadeIn 0.55s var(--ease) 0.08s both;
 }
 
 .hero-content h1 span {
@@ -604,6 +617,7 @@ nav {
   max-width: 54ch;
   line-height: 1.65;
   margin-bottom: 24px;
+  animation: heroFadeIn 0.55s var(--ease) 0.16s both;
 }
 
 .hero-emergency-card {
@@ -616,6 +630,7 @@ nav {
   padding: 12px 18px;
   margin-bottom: 26px;
   box-shadow: var(--shadow-md);
+  animation: heroFadeIn 0.55s var(--ease) 0.22s both;
 }
 
 .hero-emergency-icon {
@@ -654,6 +669,7 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  animation: heroFadeIn 0.55s var(--ease) 0.28s both;
 }
 
 .hero-slider-controls {
@@ -746,6 +762,7 @@ nav {
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: heroFadeIn 0.55s var(--ease) 0.3s both;
 }
 
 .trust-icon {
@@ -758,6 +775,11 @@ nav {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 0.25s var(--ease);
+}
+
+.trust-item:hover .trust-icon {
+  transform: scale(1.08);
 }
 
 .trust-item strong {
@@ -814,6 +836,11 @@ nav {
   align-items: center;
   justify-content: center;
   margin-bottom: 16px;
+  transition: transform 0.25s var(--ease);
+}
+
+.speciality-card:hover .speciality-icon {
+  transform: scale(1.07);
 }
 
 .speciality-card.is-emergency .speciality-icon {
@@ -905,44 +932,6 @@ nav {
 
 .facility-card:hover .facility-media img {
   transform: scale(1.04);
-}
-
-.facility-media-icon {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--surface-alt) 100%);
-  color: var(--primary-dark);
-  padding: 24px;
-  text-align: center;
-}
-
-.facility-media-icon .icon-circle {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--primary);
-  box-shadow: var(--shadow-xs);
-}
-
-.facility-media-icon svg {
-  width: 30px;
-  height: 30px;
-}
-
-.facility-media-icon span {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--secondary);
 }
 
 .facility-body {
@@ -1737,16 +1726,28 @@ footer {
   display: none;
 }
 
-/* Restrained Scroll Reveal */
+/* Restrained Section & Card Scroll Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.about-media.reveal {
+  transform: translateX(-18px);
+}
+
+.about-content.reveal {
+  transform: translateX(18px);
+}
+
+.reviews-panel.reveal {
+  transform: translateY(16px) scale(0.985);
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @keyframes spin {
@@ -1762,10 +1763,21 @@ footer {
   html {
     scroll-behavior: auto;
   }
+  .hero-location-pill,
+  .hero-content h1,
+  .hero-lead,
+  .hero-emergency-card,
+  .hero-actions,
+  .trust-item {
+    animation: none;
+  }
   .hero-slide {
     transition: none;
   }
-  .reveal {
+  .reveal,
+  .about-media.reveal,
+  .about-content.reveal,
+  .reviews-panel.reveal {
     opacity: 1;
     transform: none;
     transition: none;
@@ -1867,6 +1879,11 @@ footer {
 
   .hero-slideshow {
     min-height: 600px;
+  }
+
+  .about-media.reveal,
+  .about-content.reveal {
+    transform: translateY(18px);
   }
 
   .about-grid,

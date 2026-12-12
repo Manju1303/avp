@@ -64,21 +64,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Restrained Scroll Reveal Animations
-    const revealElements = document.querySelectorAll('.reveal');
+    // 2. Restrained Scroll Reveal Animations (subtle per-row stagger, clears delay after reveal)
+    const revealElements = Array.from(document.querySelectorAll('.reveal'));
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
+                    const el = entry.target;
+                    el.classList.add('visible');
+                    observer.unobserve(el);
+                    setTimeout(() => { el.style.transitionDelay = ''; }, 700);
                 }
             });
         }, {
-            threshold: 0.05,
-            rootMargin: '0px 0px -20px 0px'
+            threshold: 0.01,
+            rootMargin: '0px 0px 40px 0px'
         });
-        revealElements.forEach(el => observer.observe(el));
+
+        revealElements.forEach((el) => {
+            const parent = el.parentElement;
+            if (parent && (parent.classList.contains('specialities-grid') || parent.classList.contains('facilities-grid') || parent.classList.contains('gallery-grid') || parent.classList.contains('trust-grid'))) {
+                const idx = Array.prototype.indexOf.call(parent.children, el);
+                const cols = parent.classList.contains('specialities-grid') || parent.classList.contains('trust-grid') ? 4 : 3;
+                el.style.transitionDelay = `${(idx % cols) * 65}ms`;
+            }
+            observer.observe(el);
+        });
     } else {
         revealElements.forEach(el => el.classList.add('visible'));
     }
