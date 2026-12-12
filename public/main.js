@@ -92,7 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const dots = Array.from(slideshow.querySelectorAll('.hero-slider-dot'));
         const prevBtn = document.getElementById('heroPrevBtn');
         const nextBtn = document.getElementById('heroNextBtn');
-        const captionEl = document.getElementById('heroSlideCaption');
         if (slides.length < 2) return;
 
         const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -120,11 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (dots[currentIndex]) {
                 dots[currentIndex].classList.add('is-active');
                 dots[currentIndex].setAttribute('aria-selected', 'true');
-            }
-
-            if (captionEl) {
-                const text = slides[currentIndex].getAttribute('data-caption');
-                if (text) captionEl.textContent = text;
             }
         };
 

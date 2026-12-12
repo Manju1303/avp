@@ -37,7 +37,7 @@
     <link rel="preload" as="image" href="images/building/arockia-hospital-building-front.webp" type="image/webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="style.css?v=4.3">
+    <link rel="stylesheet" href="style.css?v=5.0">
 
     <!-- Structured Data (MedicalOrganization / Hospital) -->
     <script type="application/ld+json">
@@ -164,10 +164,43 @@
     <div class="nav-overlay" id="navOverlay"></div>
 
     <main id="main-content">
-        <!-- Hero Section (Two-Column Layout) -->
-        <section id="home" class="hero">
-            <div class="container">
-                <div class="hero-grid">
+        <!-- Full-Width Background Slideshow Hero -->
+        <section id="home" class="hero" aria-label="Hospital Highlights">
+            <div class="hero-slideshow" id="heroSlideshow" role="region" aria-roledescription="carousel" aria-label="Arockia Medical Centre Highlights" tabindex="0">
+                <div class="hero-slides-track">
+                    <!-- Slide 1: Genuine Hospital Exterior -->
+                    <figure class="hero-slide is-active" aria-hidden="false">
+                        <picture>
+                            <source srcset="images/building/arockia-hospital-building-front.webp" type="image/webp">
+                            <img width="1152" height="864" src="images/building/arockia-hospital-building-front.jpeg" alt="Exterior view of Arockia Medical Centre building in Kavindapadi, Erode" fetchpriority="high" decoding="async">
+                        </picture>
+                    </figure>
+
+                    <!-- Slide 2: Emergency & Trauma Care (Placeholder pending genuine hospital photo) -->
+                    <figure class="hero-slide hero-slide--placeholder hero-slide--emergency" aria-hidden="true">
+                        <div class="hero-placeholder-badge">
+                            <span>Emergency &amp; Trauma Care &middot; Official Photo Pending Hospital Upload</span>
+                        </div>
+                    </figure>
+
+                    <!-- Slide 3: Hospital Facilities (Placeholder pending genuine hospital photo) -->
+                    <figure class="hero-slide hero-slide--placeholder hero-slide--facilities" aria-hidden="true">
+                        <div class="hero-placeholder-badge">
+                            <span>Hospital Facilities &amp; Laboratory &middot; Official Photo Pending Hospital Upload</span>
+                        </div>
+                    </figure>
+
+                    <!-- Slide 4: Compassionate Patient Care (Placeholder pending genuine hospital photo) -->
+                    <figure class="hero-slide hero-slide--placeholder hero-slide--care" aria-hidden="true">
+                        <div class="hero-placeholder-badge">
+                            <span>Compassionate Patient Care &amp; Wards &middot; Official Photo Pending Hospital Upload</span>
+                        </div>
+                    </figure>
+                </div>
+
+                <div class="hero-scrim" aria-hidden="true"></div>
+
+                <div class="container hero-overlay-container">
                     <div class="hero-content">
                         <div class="hero-location-pill">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -179,7 +212,7 @@
                         <div class="hero-emergency-card">
                             <div class="hero-emergency-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/></svg></div>
                             <div>
-                                <span class="hero-emergency-label">24/7 Emergency &amp; Trauma Helpline</span>
+                                <span class="hero-emergency-label">24/7 EMERGENCY &amp; TRAUMA HELPLINE</span>
                                 <a href="tel:+919566566205" class="hero-emergency-number">+91 95665 66205</a>
                             </div>
                         </div>
@@ -195,55 +228,23 @@
                             </a>
                         </div>
                     </div>
+                </div>
 
-                    <div class="hero-visual">
-                        <div class="hero-photo-frame hero-slideshow" id="heroSlideshow" role="region" aria-roledescription="carousel" aria-label="Arockia Medical Centre Highlights" tabindex="0">
-                            <div class="hero-slides-track">
-                                <figure class="hero-slide is-active" aria-hidden="false" data-caption="Arockia Medical Centre | Kavindapadi">
-                                    <picture>
-                                        <source srcset="images/building/arockia-hospital-building-front.webp" type="image/webp">
-                                        <img width="1152" height="864" src="images/building/arockia-hospital-building-front.jpeg" alt="Exterior view of Arockia Medical Centre building in Kavindapadi, Erode" fetchpriority="high" decoding="async">
-                                    </picture>
-                                </figure>
-                                <figure class="hero-slide" aria-hidden="true" data-caption="Emergency &amp; Trauma Care | 24/7 Casualty">
-                                    <picture>
-                                        <source srcset="images/facility/arockia-emergency-ward-new.webp" type="image/webp">
-                                        <img width="1024" height="1024" src="images/facility/arockia-emergency-ward-new.jpg" alt="Emergency and trauma care ward with treatment bays and monitoring equipment" decoding="async">
-                                    </picture>
-                                </figure>
-                                <figure class="hero-slide" aria-hidden="true" data-caption="Hospital Facilities | In-House Lab &amp; Diagnostics">
-                                    <picture>
-                                        <source srcset="images/facility/arockia-laboratory-interior-new.webp" type="image/webp">
-                                        <img width="1024" height="1024" src="images/facility/arockia-laboratory-interior-new.jpg" alt="Automated diagnostic laboratory and clinical equipment at Arockia Medical Centre" decoding="async">
-                                    </picture>
-                                </figure>
-                                <figure class="hero-slide" aria-hidden="true" data-caption="Compassionate Patient Care | Inpatient Wards">
-                                    <picture>
-                                        <source srcset="images/facility/arockia-day-care-ward-new.webp" type="image/webp">
-                                        <img width="1024" height="1024" src="images/facility/arockia-day-care-ward-new.jpg" alt="Clean inpatient and day-care ward designed for patient comfort and recovery" decoding="async">
-                                    </picture>
-                                </figure>
-                            </div>
+                <div class="hero-slider-controls">
+                    <button type="button" class="hero-slider-btn hero-slider-prev" id="heroPrevBtn" aria-label="Previous slide">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
 
-                            <button type="button" class="hero-slider-btn hero-slider-prev" id="heroPrevBtn" aria-label="Previous slide">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                            </button>
-                            <button type="button" class="hero-slider-btn hero-slider-next" id="heroNextBtn" aria-label="Next slide">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                            </button>
-
-                            <div class="hero-slider-dots" role="tablist" aria-label="Choose hero slide">
-                                <button type="button" class="hero-slider-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: Hospital Exterior" data-slide="0"></button>
-                                <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 2: Emergency and Trauma Care" data-slide="1"></button>
-                                <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 3: Hospital Facilities" data-slide="2"></button>
-                                <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 4: Compassionate Patient Care" data-slide="3"></button>
-                            </div>
-                        </div>
-                        <div class="hero-photo-caption">
-                            <span id="heroSlideCaption" class="hero-caption-text">Arockia Medical Centre | Kavindapadi</span>
-                            <span class="hero-status-dot">24/7 Emergency Open</span>
-                        </div>
+                    <div class="hero-slider-dots" role="tablist" aria-label="Choose hero slide">
+                        <button type="button" class="hero-slider-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: Hospital Exterior" data-slide="0"></button>
+                        <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 2: Emergency and Trauma Care" data-slide="1"></button>
+                        <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 3: Hospital Facilities" data-slide="2"></button>
+                        <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 4: Compassionate Patient Care" data-slide="3"></button>
                     </div>
+
+                    <button type="button" class="hero-slider-btn hero-slider-next" id="heroNextBtn" aria-label="Next slide">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -885,6 +886,6 @@
         </a>
     </div>
 
-    <script src="main.js?v=2.1" defer></script>
+    <script src="main.js?v=3.0" defer></script>
 </body>
 </html>

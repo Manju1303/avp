@@ -487,28 +487,126 @@ nav {
 }
 
 /* =========================================================
-   HERO SECTION (Two-Column Desktop)
+   FULL-WIDTH HERO BACKGROUND SLIDESHOW
    ========================================================= */
 .hero {
   margin-top: calc(var(--topbar-h) + var(--header-h));
-  padding: clamp(2.5rem, 4.5vw, 4.25rem) 0;
-  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
-  border-bottom: 1px solid var(--border);
+  padding: 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(28px, 4vw, 56px);
+.hero-slideshow {
+  position: relative;
+  width: 100%;
+  min-height: clamp(650px, 76vh, 740px);
+  display: flex;
   align-items: center;
+}
+
+.hero-slideshow:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.hero-slides-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s var(--ease);
+  z-index: 1;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.hero-slide picture,
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Clearly marked placeholder backgrounds for Slides 2-4 pending genuine hospital photos */
+.hero-slide--placeholder {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 24px clamp(16px, 3vw, 40px) 76px;
+}
+
+.hero-slide--emergency {
+  background: radial-gradient(circle at 78% 35%, rgba(198, 40, 40, 0.28) 0%, rgba(18, 51, 74, 0.96) 62%),
+              linear-gradient(135deg, #12334A 0%, #1d4968 55%, #087E83 100%);
+}
+
+.hero-slide--facilities {
+  background: radial-gradient(circle at 78% 35%, rgba(8, 126, 131, 0.42) 0%, rgba(18, 51, 74, 0.96) 65%),
+              linear-gradient(135deg, #0E2A3D 0%, #12334A 50%, #066165 100%);
+}
+
+.hero-slide--care {
+  background: radial-gradient(circle at 78% 35%, rgba(217, 168, 91, 0.22) 0%, rgba(18, 51, 74, 0.96) 62%),
+              linear-gradient(135deg, #12334A 0%, #087E83 100%);
+}
+
+.hero-placeholder-badge {
+  position: relative;
+  z-index: 3;
+  background: rgba(18, 51, 74, 0.78);
+  border: 1px solid rgba(220, 239, 235, 0.28);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(6px);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(12, 34, 52, 0.90) 0%, rgba(12, 34, 52, 0.72) 48%, rgba(12, 34, 52, 0.24) 100%);
+}
+
+.hero-overlay-container {
+  position: relative;
+  z-index: 3;
+  padding-top: 56px;
+  padding-bottom: 84px;
+}
+
+.hero-content {
+  max-width: 620px;
+  color: #FFFFFF;
 }
 
 .hero-location-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: var(--primary-light);
-  color: var(--primary-dark);
+  background: rgba(220, 239, 235, 0.16);
+  border: 1px solid rgba(220, 239, 235, 0.34);
+  color: var(--primary-light);
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
@@ -519,27 +617,27 @@ nav {
 .hero-location-pill svg {
   width: 15px;
   height: 15px;
-  color: var(--primary);
+  color: var(--gold);
 }
 
 .hero-content h1 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
   font-weight: 800;
-  color: var(--secondary);
+  color: #FFFFFF;
   line-height: 1.12;
   letter-spacing: -0.025em;
   margin-bottom: 16px;
 }
 
 .hero-content h1 span {
-  color: var(--primary);
+  color: #4DD0CE;
 }
 
 .hero-lead {
   font-size: clamp(1rem, 1.25vw, 1.15rem);
-  color: var(--text-muted);
-  max-width: 56ch;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 54ch;
   line-height: 1.65;
   margin-bottom: 24px;
 }
@@ -548,11 +646,12 @@ nav {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  background: var(--emergency-soft);
-  border: 1px solid rgba(198, 40, 40, 0.22);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--radius);
   padding: 12px 18px;
   margin-bottom: 26px;
+  box-shadow: var(--shadow-md);
 }
 
 .hero-emergency-icon {
@@ -569,10 +668,10 @@ nav {
 
 .hero-emergency-label {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.45px;
   color: var(--emergency-dark);
 }
 
@@ -593,62 +692,20 @@ nav {
   gap: 12px;
 }
 
-.hero-visual {
-  position: relative;
-}
-
-.hero-photo-frame {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
-  background: var(--secondary);
-  aspect-ratio: 4 / 3;
-}
-
-.hero-slideshow:focus-visible {
-  outline: 3px solid var(--primary);
-  outline-offset: 3px;
-}
-
-.hero-slides-track {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-slide {
+.hero-slider-controls {
   position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.65s var(--ease);
-  z-index: 1;
-}
-
-.hero-slide.is-active {
-  opacity: 1;
-  pointer-events: auto;
-  z-index: 2;
-}
-
-.hero-slide picture,
-.hero-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .hero-slider-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: rgba(18, 51, 74, 0.72);
   color: #fff;
@@ -666,7 +723,7 @@ nav {
 }
 
 .hero-slider-btn:active {
-  transform: translateY(-50%) scale(0.95);
+  transform: scale(0.95);
 }
 
 .hero-slider-btn svg {
@@ -674,27 +731,14 @@ nav {
   height: 18px;
 }
 
-.hero-slider-prev {
-  left: 12px;
-}
-
-.hero-slider-next {
-  right: 12px;
-}
-
 .hero-slider-dots {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(18, 51, 74, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(18, 51, 74, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .hero-slider-dot {
@@ -713,42 +757,6 @@ nav {
 .hero-slider-dot.is-active {
   width: 24px;
   background: #fff;
-}
-
-.hero-photo-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.hero-caption-text {
-  color: var(--secondary);
-  font-weight: 700;
-}
-
-.hero-status-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--primary-dark);
-  white-space: nowrap;
-}
-
-.hero-status-dot::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--primary);
 }
 
 /* =========================================================
@@ -1893,7 +1901,10 @@ footer {
     margin-top: var(--header-h-mobile);
   }
 
-  .hero-grid,
+  .hero-slideshow {
+    min-height: 600px;
+  }
+
   .about-grid,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1976,9 +1987,38 @@ footer {
     background: var(--primary);
   }
 
+  .hero-slideshow {
+    min-height: 660px;
+  }
+
+  .hero-slide picture,
+  .hero-slide img {
+    object-position: center 40%;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(180deg, rgba(12, 34, 52, 0.82) 0%, rgba(12, 34, 52, 0.72) 60%, rgba(12, 34, 52, 0.88) 100%);
+  }
+
+  .hero-overlay-container {
+    padding-top: 36px;
+    padding-bottom: 124px;
+  }
+
+  .hero-slide--placeholder {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px 16px 76px;
+  }
+
+  .hero-placeholder-badge {
+    font-size: 11.5px;
+    text-align: center;
+  }
+
   .hero-slider-btn {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
   }
 
   .about-pillars,
@@ -2041,10 +2081,5 @@ footer {
     width: 100%;
     white-space: normal;
     text-align: center;
-  }
-
-  .hero-photo-caption {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
