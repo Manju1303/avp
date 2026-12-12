@@ -37,7 +37,7 @@
     <link rel="preload" as="image" href="images/building/arockia-hospital-building-front.webp" type="image/webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="style.css?v=4.2">
+    <link rel="stylesheet" href="style.css?v=4.3">
 
     <!-- Structured Data (MedicalOrganization / Hospital) -->
     <script type="application/ld+json">
@@ -197,14 +197,50 @@
                     </div>
 
                     <div class="hero-visual">
-                        <div class="hero-photo-frame">
-                            <picture>
-                                <source srcset="images/building/arockia-hospital-building-front.webp" type="image/webp">
-                                <img width="1152" height="864" src="images/building/arockia-hospital-building-front.jpeg" alt="Exterior view of Arockia Medical Centre in Kavindapadi, Erode" fetchpriority="high" decoding="async">
-                            </picture>
+                        <div class="hero-photo-frame hero-slideshow" id="heroSlideshow" role="region" aria-roledescription="carousel" aria-label="Arockia Medical Centre Highlights" tabindex="0">
+                            <div class="hero-slides-track">
+                                <figure class="hero-slide is-active" aria-hidden="false" data-caption="Arockia Medical Centre | Kavindapadi">
+                                    <picture>
+                                        <source srcset="images/building/arockia-hospital-building-front.webp" type="image/webp">
+                                        <img width="1152" height="864" src="images/building/arockia-hospital-building-front.jpeg" alt="Exterior view of Arockia Medical Centre building in Kavindapadi, Erode" fetchpriority="high" decoding="async">
+                                    </picture>
+                                </figure>
+                                <figure class="hero-slide" aria-hidden="true" data-caption="Emergency &amp; Trauma Care | 24/7 Casualty">
+                                    <picture>
+                                        <source srcset="images/facility/arockia-emergency-ward-new.webp" type="image/webp">
+                                        <img width="1024" height="1024" src="images/facility/arockia-emergency-ward-new.jpg" alt="Emergency and trauma care ward with treatment bays and monitoring equipment" decoding="async">
+                                    </picture>
+                                </figure>
+                                <figure class="hero-slide" aria-hidden="true" data-caption="Hospital Facilities | In-House Lab &amp; Diagnostics">
+                                    <picture>
+                                        <source srcset="images/facility/arockia-laboratory-interior-new.webp" type="image/webp">
+                                        <img width="1024" height="1024" src="images/facility/arockia-laboratory-interior-new.jpg" alt="Automated diagnostic laboratory and clinical equipment at Arockia Medical Centre" decoding="async">
+                                    </picture>
+                                </figure>
+                                <figure class="hero-slide" aria-hidden="true" data-caption="Compassionate Patient Care | Inpatient Wards">
+                                    <picture>
+                                        <source srcset="images/facility/arockia-day-care-ward-new.webp" type="image/webp">
+                                        <img width="1024" height="1024" src="images/facility/arockia-day-care-ward-new.jpg" alt="Clean inpatient and day-care ward designed for patient comfort and recovery" decoding="async">
+                                    </picture>
+                                </figure>
+                            </div>
+
+                            <button type="button" class="hero-slider-btn hero-slider-prev" id="heroPrevBtn" aria-label="Previous slide">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                            </button>
+                            <button type="button" class="hero-slider-btn hero-slider-next" id="heroNextBtn" aria-label="Next slide">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </button>
+
+                            <div class="hero-slider-dots" role="tablist" aria-label="Choose hero slide">
+                                <button type="button" class="hero-slider-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: Hospital Exterior" data-slide="0"></button>
+                                <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 2: Emergency and Trauma Care" data-slide="1"></button>
+                                <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 3: Hospital Facilities" data-slide="2"></button>
+                                <button type="button" class="hero-slider-dot" role="tab" aria-selected="false" aria-label="Slide 4: Compassionate Patient Care" data-slide="3"></button>
+                            </div>
                         </div>
                         <div class="hero-photo-caption">
-                            <span><strong>Arockia Medical Centre</strong> &middot; Bhavani Main Road, Kavindapadi</span>
+                            <span id="heroSlideCaption" class="hero-caption-text">Arockia Medical Centre | Kavindapadi</span>
                             <span class="hero-status-dot">24/7 Emergency Open</span>
                         </div>
                     </div>
@@ -849,6 +885,6 @@
         </a>
     </div>
 
-    <script src="main.js?v=2.0" defer></script>
+    <script src="main.js?v=2.1" defer></script>
 </body>
 </html>

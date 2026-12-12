@@ -603,15 +603,116 @@ nav {
   overflow: hidden;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-lg);
-  background: var(--surface);
+  background: var(--secondary);
   aspect-ratio: 4 / 3;
 }
 
-.hero-photo-frame picture,
-.hero-photo-frame img {
+.hero-slideshow:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.hero-slides-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease);
+  z-index: 1;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.hero-slide picture,
+.hero-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+.hero-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(18, 51, 74, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  touch-action: manipulation;
+}
+
+.hero-slider-btn:hover {
+  background: var(--primary);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-slider-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.hero-slider-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hero-slider-prev {
+  left: 12px;
+}
+
+.hero-slider-next {
+  right: 12px;
+}
+
+.hero-slider-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(18, 51, 74, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-slider-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 0.25s var(--ease), background-color 0.25s var(--ease);
+  touch-action: manipulation;
+}
+
+.hero-slider-dot:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.hero-slider-dot.is-active {
+  width: 24px;
+  background: #fff;
 }
 
 .hero-photo-caption {
@@ -628,7 +729,7 @@ nav {
   color: var(--text-muted);
 }
 
-.hero-photo-caption strong {
+.hero-caption-text {
   color: var(--secondary);
   font-weight: 700;
 }
@@ -1689,6 +1790,9 @@ footer {
   html {
     scroll-behavior: auto;
   }
+  .hero-slide {
+    transition: none;
+  }
   .reveal {
     opacity: 1;
     transform: none;
@@ -1870,6 +1974,11 @@ footer {
 
   .mobile-action-btn--book {
     background: var(--primary);
+  }
+
+  .hero-slider-btn {
+    width: 44px;
+    height: 44px;
   }
 
   .about-pillars,

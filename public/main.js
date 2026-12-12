@@ -83,6 +83,154 @@ document.addEventListener('DOMContentLoaded', () => {
         revealElements.forEach(el => el.classList.add('visible'));
     }
 
+    // 2b. Hero Four-Slide Accessible Carousel
+    const initHeroSlideshow = () => {
+        const slideshow = document.getElementById('heroSlideshow');
+        if (!slideshow) return;
+
+        const slides = Array.from(slideshow.querySelectorAll('.hero-slide'));
+        const dots = Array.from(slideshow.querySelectorAll('.hero-slider-dot'));
+        const prevBtn = document.getElementById('heroPrevBtn');
+        const nextBtn = document.getElementById('heroNextBtn');
+        const captionEl = document.getElementById('heroSlideCaption');
+        if (slides.length < 2) return;
+
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let currentIndex = 0;
+        let autoplayTimer = null;
+        let isHovered = false;
+        let isFocused = false;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        const goToSlide = (nextIdx) => {
+            const targetIdx = (nextIdx + slides.length) % slides.length;
+            if (targetIdx === currentIndex) return;
+
+            slides[currentIndex].classList.remove('is-active');
+            slides[currentIndex].setAttribute('aria-hidden', 'true');
+            if (dots[currentIndex]) {
+                dots[currentIndex].classList.remove('is-active');
+                dots[currentIndex].setAttribute('aria-selected', 'false');
+            }
+
+            currentIndex = targetIdx;
+            slides[currentIndex].classList.add('is-active');
+            slides[currentIndex].setAttribute('aria-hidden', 'false');
+            if (dots[currentIndex]) {
+                dots[currentIndex].classList.add('is-active');
+                dots[currentIndex].setAttribute('aria-selected', 'true');
+            }
+
+            if (captionEl) {
+                const text = slides[currentIndex].getAttribute('data-caption');
+                if (text) captionEl.textContent = text;
+            }
+        };
+
+        const stopAutoplay = () => {
+            if (autoplayTimer !== null) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        };
+
+        const startAutoplay = () => {
+            stopAutoplay();
+            if (isHovered || isFocused || document.hidden || reducedMotionQuery.matches) return;
+            autoplayTimer = setInterval(() => {
+                goToSlide(currentIndex + 1);
+            }, 5000);
+        };
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                goToSlide(currentIndex - 1);
+                startAutoplay();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                goToSlide(currentIndex + 1);
+                startAutoplay();
+            });
+        }
+
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                goToSlide(idx);
+                startAutoplay();
+            });
+        });
+
+        slideshow.addEventListener('mouseenter', () => {
+            isHovered = true;
+            stopAutoplay();
+        });
+
+        slideshow.addEventListener('mouseleave', () => {
+            isHovered = false;
+            startAutoplay();
+        });
+
+        slideshow.addEventListener('focusin', () => {
+            isFocused = true;
+            stopAutoplay();
+        });
+
+        slideshow.addEventListener('focusout', (e) => {
+            if (!slideshow.contains(e.relatedTarget)) {
+                isFocused = false;
+                startAutoplay();
+            }
+        });
+
+        slideshow.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goToSlide(currentIndex - 1);
+                startAutoplay();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goToSlide(currentIndex + 1);
+                startAutoplay();
+            }
+        });
+
+        slideshow.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        slideshow.addEventListener('touchend', (e) => {
+            if (e.changedTouches.length !== 1) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+                goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+                startAutoplay();
+            }
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopAutoplay();
+            } else {
+                startAutoplay();
+            }
+        });
+
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+            reducedMotionQuery.addEventListener('change', startAutoplay);
+        }
+
+        startAutoplay();
+    };
+    initHeroSlideshow();
+
     // 3. Back to Top Button & Consolidated Passive ScrollSpy
     const backToTop = document.createElement('button');
     backToTop.type = 'button';
