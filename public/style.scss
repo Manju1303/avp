@@ -101,6 +101,7 @@ svg.lucide {
   fill: none;
   width: 1.2em;
   height: 1.2em;
+  flex-shrink: 0;
   transition: transform 0.2s ease;
 }
 
@@ -192,9 +193,7 @@ section {
 }
 
 .btn svg, .btn i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 17px !important;
   height: 17px !important;
   flex-shrink: 0;
@@ -317,12 +316,11 @@ section {
 }
 
 .topbar-item svg, .topbar-item i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 13px !important;
   height: 13px !important;
-  opacity: 0.8;
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .topbar-emergency {
@@ -367,7 +365,7 @@ header {
 
 header .container {
   width: 100%;
-  max-width: 1400px;
+  max-width: var(--container-w);
   display: flex;
   align-items: center;
 }
@@ -388,13 +386,13 @@ nav {
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
 .logo-img {
-  width: 58px !important;
-  height: 58px !important;
+  width: 52px !important;
+  height: 52px !important;
   object-fit: contain;
   object-position: center;
   border-radius: 8px;
@@ -406,7 +404,7 @@ nav {
 }
 
 .logo-name {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--primary);
   letter-spacing: 0.3px;
@@ -429,9 +427,9 @@ nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   margin-left: auto;
-  margin-right: 12px;
+  margin-right: 10px;
 }
 
 .nav-links li {
@@ -439,10 +437,10 @@ nav {
 }
 
 .nav-links a {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text-muted);
-  padding: 6px 10px;
+  padding: 6px 8px;
   border-radius: 6px;
   transition: var(--transition);
   white-space: nowrap;
@@ -476,8 +474,8 @@ nav {
 }
 
 .nav-btn {
-  font-size: 13.5px;
-  padding: 10px 18px;
+  font-size: 13px;
+  padding: 9px 16px;
   flex-shrink: 0;
 }
 
@@ -500,33 +498,33 @@ nav {
   display: none;
 }
 
-@media (max-width: 1360px) {
+@media (max-width: 1220px) {
   .nav-links {
     gap: 2px;
-    margin-right: 8px;
+    margin-right: 6px;
   }
   .nav-links a {
-    padding: 6px 7px;
+    padding: 5px 6px;
     font-size: 12.5px;
   }
   .nav-btn {
-    padding: 9px 14px;
-    font-size: 13px;
+    padding: 8px 13px;
+    font-size: 12.5px;
   }
   .logo-img {
-    width: 52px !important;
-    height: 52px !important;
+    width: 46px !important;
+    height: 46px !important;
   }
   .logo-name {
-    font-size: 15.5px;
+    font-size: 15px;
   }
 }
 
 /* HERO - Full-Screen Slider */
 .hero {
   position: relative;
-  min-height: calc(100vh - var(--topbar-h) - var(--header-h));
-  min-height: calc(100dvh - var(--topbar-h) - var(--header-h));
+  min-height: clamp(440px, calc(100vh - var(--topbar-h) - var(--header-h) - 72px), 620px);
+  min-height: clamp(440px, calc(100dvh - var(--topbar-h) - var(--header-h) - 72px), 620px);
   margin-top: calc(var(--topbar-h) + var(--header-h));
   padding: 0;
   display: flex;
@@ -601,7 +599,7 @@ nav {
 
 .slider-dots {
   position: absolute;
-  bottom: 58px;
+  bottom: 48px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -630,7 +628,7 @@ nav {
   position: relative;
   width: 100%;
   z-index: 15;
-  padding: 48px 0 92px 0;
+  padding: 36px 0 72px 0;
 }
 
 .hero-content {
@@ -694,7 +692,7 @@ nav {
 
 @media (max-height: 820px) and (min-width: 1025px) {
   .hero-content-wrap {
-    padding: 28px 0 76px 0;
+    padding: 24px 0 64px 0;
   }
   .hero-badge {
     margin-bottom: 10px;
@@ -702,14 +700,14 @@ nav {
     font-size: 12px;
   }
   .hero-content h1 {
-    font-size: clamp(28px, 3vw, 38px);
+    font-size: clamp(26px, 3vw, 36px);
     margin-bottom: 10px;
   }
   .hero-content > p:nth-of-type(2) {
     display: none;
   }
   .hero-content > p:last-of-type {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 }
 
@@ -720,7 +718,7 @@ nav {
   border: 1px solid var(--border);
   position: relative;
   z-index: 18;
-  margin: -42px auto 0;
+  margin: -36px auto 0;
   width: min(92%, var(--container-w));
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -737,7 +735,7 @@ nav {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 26px 14px;
+  padding: 22px 12px;
   flex: 1 1 0;
   min-width: 0;
 }
@@ -784,7 +782,7 @@ nav {
 
 /* EMERGENCY SECTION */
 .emergency-section {
-  padding: 88px 0 80px;
+  padding: 72px 0;
   background: linear-gradient(135deg, #7f0000 0%, #b91c1c 50%, #dc2626 100%);
   text-align: center;
   position: relative;
@@ -834,8 +832,10 @@ nav {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.20);
   border-radius: var(--radius);
-  padding: 28px 24px;
+  padding: 26px 22px;
   transition: var(--transition);
+  display: flex;
+  flex-direction: column;
 }
 
 .emergency-card:hover {
@@ -876,15 +876,15 @@ nav {
 /* KEY SPECIALITIES */
 .specialities-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .speciality-card {
   background: var(--bg-white);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 26px 22px;
   transition: var(--transition);
   position: relative;
   overflow: hidden;
@@ -1144,9 +1144,7 @@ nav {
 }
 
 .tech-icon svg, .tech-icon i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 28px !important;
   height: 28px !important;
 }
@@ -1673,9 +1671,7 @@ nav {
 }
 
 .author-avatar svg, .author-avatar i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 24px !important;
   height: 24px !important;
   color: var(--primary);
@@ -2183,9 +2179,7 @@ footer {
 }
 
 .footer-social i, .footer-social svg {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  display: block !important;
   width: 18px !important;
   height: 18px !important;
 }
@@ -2276,8 +2270,8 @@ footer {
 .tech-item,
 .testimonial-card {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease), background-color 0.28s var(--ease);
+  transform: translateY(14px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease), background-color 0.28s var(--ease);
 }
 
 .speciality-card.visible,
@@ -2351,9 +2345,7 @@ footer {
 }
 
 .back-to-top svg, .back-to-top i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 24px !important;
   height: 24px !important;
 }
@@ -2384,9 +2376,7 @@ footer {
 }
 
 .whatsapp-float svg, .whatsapp-float i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 20px !important;
   height: 20px !important;
 }
@@ -2421,9 +2411,7 @@ footer {
 }
 
 .mobile-emergency-fab svg, .mobile-emergency-fab i {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  display: block !important;
   width: 20px !important;
   height: 20px !important;
 }
@@ -2432,24 +2420,24 @@ footer {
 .pwa-install-banner {
   position: fixed;
   bottom: 24px;
-  right: 24px;
-  z-index: 9999;
+  right: 92px;
+  z-index: 998;
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px 18px;
+  border-radius: 12px;
+  padding: 10px 14px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
-  gap: 14px;
-  max-width: 380px;
+  gap: 10px;
+  max-width: 310px;
   font-family: var(--font-display);
 }
 
 .pwa-install-banner img {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   flex-shrink: 0;
   object-fit: cover;
 }
@@ -2496,6 +2484,13 @@ footer {
 /* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
+
+/* Tablet / Small Desktop Grids (<= 1150px) */
+@media (max-width: 1150px) {
+  .specialities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
 /* Tablet & Small Laptop Navigation Collapse (<= 1024px) */
 @media (max-width: 1024px) {

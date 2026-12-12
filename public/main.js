@@ -1,3 +1,11 @@
+// Inline Lucide SVGs for dynamic UI controls (zero external JS dependency)
+const SVG_ICONS = {
+    chevronUp: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
+    menu: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
+    x: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    loader: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide animate-spin" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>'
+};
+
 // Toast notification helper (replaces alert() for better UX)
 function showToast(message, type = 'success') {
     const existing = document.getElementById('amch-toast');
@@ -10,20 +18,18 @@ function showToast(message, type = 'success') {
         color: #fff; padding: 14px 20px; border-radius: 10px;
         font-family: Inter, sans-serif; font-size: 14px; font-weight: 500;
         max-width: 320px; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-        transform: translateX(120%); transition: transform 0.35s ease;
+        transform: translateX(120%); transition: transform 0.3s ease;
         line-height: 1.5; cursor: pointer;
     `;
     toast.textContent = message;
     document.body.appendChild(toast);
     requestAnimationFrame(() => { toast.style.transform = 'translateX(0)'; });
-    const hide = () => { toast.style.transform = 'translateX(120%)'; setTimeout(() => toast.remove(), 350); };
+    const hide = () => { toast.style.transform = 'translateX(120%)'; setTimeout(() => toast.remove(), 300); };
     setTimeout(hide, 4000);
     toast.addEventListener('click', hide);
 }
 
 // Arockia Medical Centre, Emergency & Trauma Care - Main JS
-// Optimized for performance, accessibility, and smooth user experience
-
 document.addEventListener('DOMContentLoaded', () => {
     const header = document.getElementById('header');
     const topbar = document.querySelector('.topbar');
@@ -52,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Scroll-triggered animations (Reveal on Scroll)
+    // 2. Scroll-triggered animations (pre-reveals 100px before viewport for zero scroll lag)
     const revealElements = document.querySelectorAll(
         '.speciality-card, .dept-card, .facility-card, .affordable-card, ' +
         '.emergency-card, .elderly-feature, .why-card, .info-item, .tech-item, .testimonial-card'
@@ -65,18 +71,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     const el = entry.target;
                     el.classList.add('visible');
                     observer.unobserve(el);
-                    // Clear stagger delay after reveal so hover transitions stay snappy
-                    setTimeout(() => { el.style.transitionDelay = ''; }, 900);
+                    setTimeout(() => { el.style.transitionDelay = ''; }, 500);
                 }
             });
         }, {
-            threshold: 0.08,
-            rootMargin: '0px 0px -30px 0px'
+            threshold: 0.04,
+            rootMargin: '0px 0px 100px 0px'
         });
 
-        const cols = window.innerWidth > 992 ? 3 : (window.innerWidth > 600 ? 2 : 1);
+        const cols = window.innerWidth > 1150 ? 4 : (window.innerWidth > 640 ? 2 : 1);
         revealElements.forEach((el, index) => {
-            el.style.transitionDelay = `${(index % cols) * 0.08}s`;
+            el.style.transitionDelay = `${(index % cols) * 0.05}s`;
             observer.observe(el);
         });
     } else {
@@ -135,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     backToTop.type = 'button';
     backToTop.className = 'back-to-top';
     backToTop.setAttribute('aria-label', 'Back to top');
-    backToTop.innerHTML = '<i data-lucide="chevron-up"></i>';
+    backToTop.innerHTML = SVG_ICONS.chevronUp;
     document.body.appendChild(backToTop);
 
     backToTop.addEventListener('click', () => {
@@ -229,12 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.classList.toggle('open', shouldOpen);
             navOverlay.classList.toggle('open', shouldOpen);
             document.body.style.overflow = shouldOpen ? 'hidden' : '';
-
-            const icon = mobileMenuBtn.querySelector('i, svg');
-            if (icon) {
-                mobileMenuBtn.innerHTML = `<i data-lucide="${shouldOpen ? 'x' : 'menu'}"></i>`;
-                if (window.lucide) lucide.createIcons({ root: mobileMenuBtn });
-            }
+            mobileMenuBtn.innerHTML = shouldOpen ? SVG_ICONS.x : SVG_ICONS.menu;
         };
 
         mobileMenuBtn.addEventListener('click', () => toggleMenu(false));
@@ -264,9 +264,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            btn.innerHTML = '<i data-lucide="loader-2" class="animate-spin"></i> Sending...';
+            btn.innerHTML = `${SVG_ICONS.loader} Sending...`;
             btn.disabled = true;
-            if (window.lucide) lucide.createIcons({ root: btn });
 
             fetch(contactForm.action, {
                 method: 'POST',
@@ -285,14 +284,8 @@ document.addEventListener('DOMContentLoaded', () => {
             .finally(() => {
                 btn.innerHTML = originalText;
                 btn.disabled = false;
-                if (window.lucide) lucide.createIcons({ root: btn });
             });
         });
-    }
-
-    // Initialize icons
-    if (window.lucide) {
-        lucide.createIcons();
     }
 });
 
@@ -309,15 +302,20 @@ window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
 
-    if (!document.getElementById('pwa-install-banner')) {
+    try {
+        if (localStorage.getItem('amch_pwa_dismissed') === '1') return;
+    } catch (_) {}
+
+    const showBanner = () => {
+        if (!deferredPrompt || document.getElementById('pwa-install-banner')) return;
         const banner = document.createElement('div');
         banner.id = 'pwa-install-banner';
         banner.className = 'pwa-install-banner';
         banner.innerHTML = `
-            <img src="icons/icon-192.png" alt="Arockia Hospital" width="42" height="42">
+            <img src="icons/icon-192.png" alt="Arockia Hospital" width="38" height="38">
             <div class="pwa-install-info">
-                <div class="pwa-install-title">Install Arockia Hospital App</div>
-                <div class="pwa-install-sub">Quick 24/7 access &amp; offline support</div>
+                <div class="pwa-install-title">Install Arockia App</div>
+                <div class="pwa-install-sub">24/7 quick access</div>
             </div>
             <button id="pwa-install-btn" class="pwa-install-btn" type="button">Install</button>
             <button id="pwa-close-btn" class="pwa-close-btn" type="button" aria-label="Close install banner">&times;</button>
@@ -334,7 +332,21 @@ window.addEventListener('beforeinstallprompt', (e) => {
         });
 
         document.getElementById('pwa-close-btn').addEventListener('click', () => {
+            try { localStorage.setItem('amch_pwa_dismissed', '1'); } catch (_) {}
             banner.remove();
         });
+    };
+
+    // Delay until user scrolls past hero so it never covers hero/stats on initial load
+    const onScrollShow = () => {
+        if (window.scrollY > 300) {
+            window.removeEventListener('scroll', onScrollShow);
+            showBanner();
+        }
+    };
+    if (window.scrollY > 300) {
+        showBanner();
+    } else {
+        window.addEventListener('scroll', onScrollShow, { passive: true });
     }
 });
