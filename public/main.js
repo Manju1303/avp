@@ -1,4 +1,4 @@
-// Inline Lucide SVGs for dynamic UI controls (zero external JS dependency)
+// Inline Lucide SVGs for dynamic UI controls
 const SVG_ICONS = {
     chevronUp: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
     menu: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
@@ -6,45 +6,51 @@ const SVG_ICONS = {
     loader: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide animate-spin" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>'
 };
 
-// Toast notification helper (replaces alert() for better UX)
 function showToast(message, type = 'success') {
     const existing = document.getElementById('amch-toast');
     if (existing) existing.remove();
     const toast = document.createElement('div');
     toast.id = 'amch-toast';
+    toast.setAttribute('role', 'status');
     toast.style.cssText = `
         position: fixed; top: 20px; right: 20px; z-index: 99999;
-        background: ${type === 'success' ? '#16a34a' : '#dc2626'};
-        color: #fff; padding: 14px 20px; border-radius: 10px;
+        background: ${type === 'success' ? '#087E83' : '#C62828'};
+        color: #fff; padding: 14px 18px; border-radius: 10px;
         font-family: Inter, sans-serif; font-size: 14px; font-weight: 500;
-        max-width: 320px; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-        transform: translateX(120%); transition: transform 0.3s ease;
+        max-width: 340px; box-shadow: 0 12px 28px rgba(18,51,74,0.22);
+        transform: translateX(120%); transition: transform 0.28s ease;
         line-height: 1.5; cursor: pointer;
     `;
     toast.textContent = message;
     document.body.appendChild(toast);
     requestAnimationFrame(() => { toast.style.transform = 'translateX(0)'; });
-    const hide = () => { toast.style.transform = 'translateX(120%)'; setTimeout(() => toast.remove(), 300); };
-    setTimeout(hide, 4000);
+    const hide = () => { toast.style.transform = 'translateX(120%)'; setTimeout(() => toast.remove(), 280); };
+    setTimeout(hide, 5000);
     toast.addEventListener('click', hide);
 }
 
-// Arockia Medical Centre, Emergency & Trauma Care - Main JS
 document.addEventListener('DOMContentLoaded', () => {
     const header = document.getElementById('header');
     const topbar = document.querySelector('.topbar');
+    const pageLoadTime = Date.now();
 
     const getHeaderOffset = () => {
-        const headerH = header ? header.offsetHeight : 76;
+        const headerH = header ? header.offsetHeight : 74;
         const topbarH = (topbar && getComputedStyle(topbar).display !== 'none') ? topbar.offsetHeight : 0;
-        return headerH + topbarH + 8;
+        return headerH + topbarH + 10;
     };
 
-    // 1. Smooth scrolling for anchor links
+    // 1. Smooth Anchor Scrolling & Department Pre-Selection
+    const deptSelect = document.getElementById('departmentSelect');
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
             if (!href || href === '#') return;
+
+            const dept = this.getAttribute('data-dept');
+            if (dept && deptSelect) {
+                deptSelect.value = dept;
+            }
 
             const target = document.querySelector(href);
             if (target) {
@@ -58,87 +64,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Scroll-triggered animations (GPU-composited smooth reveal)
-    const revealElements = document.querySelectorAll(
-        '.section-title, .google-reviews-badge, ' +
-        '.speciality-card, .dept-card, .facility-card, .affordable-card, ' +
-        '.emergency-card, .elderly-feature, .why-card, .info-item, .tech-item, .testimonial-card'
-    );
-
+    // 2. Restrained Scroll Reveal Animations
+    const revealElements = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const el = entry.target;
-                    el.classList.add('visible');
-                    observer.unobserve(el);
-                    setTimeout(() => { el.style.transitionDelay = ''; }, 650);
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
                 }
             });
         }, {
             threshold: 0.05,
             rootMargin: '0px 0px -20px 0px'
         });
-
-        const cols = window.innerWidth > 1150 ? 4 : (window.innerWidth > 640 ? 2 : 1);
-        revealElements.forEach((el, index) => {
-            if (!el.classList.contains('section-title') && !el.classList.contains('google-reviews-badge')) {
-                el.style.transitionDelay = `${(index % cols) * 0.06}s`;
-            }
-            observer.observe(el);
-        });
+        revealElements.forEach(el => observer.observe(el));
     } else {
         revealElements.forEach(el => el.classList.add('visible'));
     }
 
-    // 3. Hero Slider Logic
-    const slides = document.querySelectorAll('.hero .slide');
-    const dotsContainer = document.getElementById('sliderDots');
-    let currentSlide = 0;
-    let slideInterval;
-
-    if (slides.length > 0 && dotsContainer) {
-        const dots = [];
-        slides.forEach((_, i) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = `dot ${i === 0 ? 'active' : ''}`;
-            dot.setAttribute('aria-label', `Show slide ${i + 1}`);
-            dot.addEventListener('click', () => goToSlide(i));
-            dotsContainer.appendChild(dot);
-            dots.push(dot);
-        });
-
-        const goToSlide = (n) => {
-            slides[currentSlide].classList.remove('active');
-            dots[currentSlide].classList.remove('active');
-            currentSlide = (n + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-            dots[currentSlide].classList.add('active');
-            resetInterval();
-        };
-
-        const nextSlide = () => goToSlide(currentSlide + 1);
-
-        const resetInterval = () => {
-            clearInterval(slideInterval);
-            if (!document.hidden) {
-                slideInterval = setInterval(nextSlide, 5000);
-            }
-        };
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                clearInterval(slideInterval);
-            } else {
-                resetInterval();
-            }
-        });
-
-        resetInterval();
-    }
-
-    // 4. Back to Top Button
+    // 3. Back to Top Button & Consolidated Passive ScrollSpy
     const backToTop = document.createElement('button');
     backToTop.type = 'button';
     backToTop.className = 'back-to-top';
@@ -150,10 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 5. Consolidated rAF-throttled Passive Scroll Handler (Header + Floating Controls + ScrollSpy)
-    const sections = Array.from(document.querySelectorAll('section[id]'));
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
     const navItems = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-    const whatsappFloat = document.querySelector('.whatsapp-float');
+    const whatsappFloat = document.querySelector('.desktop-whatsapp-float');
     let sectionOffsets = [];
     let lastScrolled = null;
     let lastWhatsappVisible = null;
@@ -173,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const y = window.scrollY;
 
         if (header) {
-            const isScrolled = y > 50;
+            const isScrolled = y > 40;
             if (isScrolled !== lastScrolled) {
                 header.classList.toggle('scrolled', isScrolled);
                 lastScrolled = isScrolled;
@@ -181,23 +125,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (whatsappFloat) {
-            const showWhatsapp = y > 140;
-            if (showWhatsapp !== lastWhatsappVisible) {
-                whatsappFloat.classList.toggle('visible', showWhatsapp);
-                lastWhatsappVisible = showWhatsapp;
+            const showWa = y > 220;
+            if (showWa !== lastWhatsappVisible) {
+                whatsappFloat.classList.toggle('visible', showWa);
+                lastWhatsappVisible = showWa;
             }
         }
 
-        const showBackToTop = y > 800;
-        if (showBackToTop !== lastBackToTop) {
-            backToTop.classList.toggle('visible', showBackToTop);
-            lastBackToTop = showBackToTop;
-        }
-
-        const pwaBanner = document.getElementById('pwa-install-banner');
-        if (pwaBanner) {
-            pwaBanner.classList.toggle('visible', y > 260);
-            pwaBanner.classList.toggle('shifted', showBackToTop);
+        const showTop = y > 700;
+        if (showTop !== lastBackToTop) {
+            backToTop.classList.toggle('visible', showTop);
+            lastBackToTop = showTop;
         }
 
         const spyY = y + 180;
@@ -213,7 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (current !== lastActiveId) {
             lastActiveId = current;
             navItems.forEach(item => {
-                item.classList.toggle('active', item.getAttribute('href') === `#${current}`);
+                const href = item.getAttribute('href');
+                const isMatch = href === `#${current}` || (current === 'contact' && href === '#appointment');
+                item.classList.toggle('active', isMatch);
             });
         }
     };
@@ -242,119 +182,252 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 150);
     }, { passive: true });
 
-    // 6. Mobile Menu Logic
+    // 4. Mobile Menu Navigation
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navLinks = document.getElementById('navLinks');
     const navOverlay = document.getElementById('navOverlay');
 
     if (mobileMenuBtn && navLinks && navOverlay) {
-        const toggleMenu = (forceClose = false) => {
-            const shouldOpen = forceClose ? false : !navLinks.classList.contains('open');
-            navLinks.classList.toggle('open', shouldOpen);
-            navOverlay.classList.toggle('open', shouldOpen);
-            document.body.style.overflow = shouldOpen ? 'hidden' : '';
-            mobileMenuBtn.innerHTML = shouldOpen ? SVG_ICONS.x : SVG_ICONS.menu;
+        const setMenuOpen = (open) => {
+            navLinks.classList.toggle('open', open);
+            navOverlay.classList.toggle('open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+            mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+            mobileMenuBtn.innerHTML = open ? SVG_ICONS.x : SVG_ICONS.menu;
         };
 
-        mobileMenuBtn.addEventListener('click', () => toggleMenu(false));
-        navOverlay.addEventListener('click', () => toggleMenu(true));
-
+        mobileMenuBtn.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('open')));
+        navOverlay.addEventListener('click', () => setMenuOpen(false));
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
-                if (navLinks.classList.contains('open')) toggleMenu(true);
+                if (navLinks.classList.contains('open')) setMenuOpen(false);
             });
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                mobileMenuBtn.focus();
+            }
         });
     }
 
-    // 7. Form Submission Handling
-    const contactForm = document.querySelector('.contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+    // 5. Gallery Lightbox
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+    let activePhotoIdx = 0;
+    let lastFocusedEl = null;
+
+    if (lightbox && lightboxImg && galleryCards.length > 0) {
+        const showPhoto = (idx) => {
+            activePhotoIdx = (idx + galleryCards.length) % galleryCards.length;
+            const card = galleryCards[activePhotoIdx];
+            const src = card.getAttribute('data-full');
+            const caption = card.getAttribute('data-caption') || '';
+            const thumbImg = card.querySelector('img');
+            lightboxImg.src = src;
+            lightboxImg.alt = thumbImg ? thumbImg.alt : caption;
+            lightboxCaption.textContent = caption;
+        };
+
+        const openLightbox = (idx, triggerEl) => {
+            lastFocusedEl = triggerEl || document.activeElement;
+            showPhoto(idx);
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            if (lightboxClose) lightboxClose.focus();
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+            if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                lastFocusedEl.focus();
+            }
+        };
+
+        galleryCards.forEach((card, idx) => {
+            card.addEventListener('click', () => openLightbox(idx, card));
+        });
+
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightboxPrev) lightboxPrev.addEventListener('click', () => showPhoto(activePhotoIdx - 1));
+        if (lightboxNext) lightboxNext.addEventListener('click', () => showPhoto(activePhotoIdx + 1));
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowLeft') showPhoto(activePhotoIdx - 1);
+            else if (e.key === 'ArrowRight') showPhoto(activePhotoIdx + 1);
+        });
+    }
+
+    // 6. Appointment Form Validation, Duplicate Protection & Backend Confirmation
+    const form = document.getElementById('appointmentForm');
+    const dateInput = document.getElementById('preferredDate');
+    const statusBox = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('appointmentSubmitBtn');
+
+    if (dateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+
+    if (form && submitBtn) {
+        let isSubmitting = false;
+        let lastSubmittedFingerprint = '';
+        let lastSubmittedTime = 0;
+
+        const setStatus = (msg, type) => {
+            if (!statusBox) return;
+            statusBox.textContent = msg;
+            statusBox.className = 'form-status ' + (type === 'success' ? 'is-success' : 'is-error');
+        };
+
+        const clearFieldErrors = () => {
+            form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+        };
+
+        const markInvalid = (el, msg) => {
+            if (el) {
+                el.classList.add('invalid');
+                el.focus();
+            }
+            setStatus(msg, 'error');
+            showToast(msg, 'error');
+        };
+
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const btn = contactForm.querySelector('button[type="submit"]');
-            const originalText = btn.innerHTML;
+            clearFieldErrors();
+            if (statusBox) statusBox.className = 'form-status';
 
-            const formData = new FormData(contactForm);
-            const phone = formData.get('Phone');
-            const phoneRegex = /^[0-9]{10,15}$/;
+            if (isSubmitting) return;
 
-            if (phone && !phoneRegex.test(phone.replace(/[\s-]/g, ''))) {
-                showToast('Please enter a valid 10-digit phone number.', 'error');
+            // Honeypot & basic bot timing check
+            const honey = form.querySelector('input[name="_honey"]');
+            if (honey && honey.value.trim() !== '') {
+                setStatus('Unable to submit request. Please call 95665 66205 directly.', 'error');
+                return;
+            }
+            if (Date.now() - pageLoadTime < 1500) {
+                setStatus('Please review your appointment details before submitting.', 'error');
                 return;
             }
 
-            btn.innerHTML = `${SVG_ICONS.loader} Sending...`;
-            btn.disabled = true;
+            const nameEl = document.getElementById('patientName');
+            const phoneEl = document.getElementById('patientPhone');
+            const emailEl = document.getElementById('patientEmail');
+            const deptEl = document.getElementById('departmentSelect');
+            const msgEl = document.getElementById('patientMessage');
 
-            fetch(contactForm.action, {
-                method: 'POST',
-                body: formData,
-                headers: { 'Accept': 'application/json' }
-            })
-            .then(response => {
-                if (response.ok) {
-                    showToast('Thank you! Your appointment request has been sent successfully.', 'success');
-                    contactForm.reset();
+            const name = nameEl.value.trim();
+            const rawPhone = phoneEl.value.trim();
+            const digits = rawPhone.replace(/[\s\-()+]/g, '');
+            const normalizedPhone = digits.replace(/^(91|0)/, '');
+            const email = emailEl ? emailEl.value.trim() : '';
+            const prefDate = dateInput ? dateInput.value : '';
+            const dept = deptEl.value;
+            const message = msgEl.value.trim();
+
+            if (name.length < 2) {
+                markInvalid(nameEl, 'Please enter the patient name (at least 2 characters).');
+                return;
+            }
+            if (!/^[6-9][0-9]{9}$/.test(normalizedPhone)) {
+                markInvalid(phoneEl, 'Please enter a valid 10-digit Indian mobile number.');
+                return;
+            }
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                markInvalid(emailEl, 'Please enter a valid email address or leave it blank.');
+                return;
+            }
+            if (!prefDate || (dateInput.min && prefDate < dateInput.min)) {
+                markInvalid(dateInput, 'Please select today or a future appointment date.');
+                return;
+            }
+            if (!dept) {
+                markInvalid(deptEl, 'Please select a department.');
+                return;
+            }
+            if (message.length < 5) {
+                markInvalid(msgEl, 'Please briefly describe your concern or preferred timing.');
+                return;
+            }
+
+            // Prevent duplicate identical submissions within 60 seconds
+            const fingerprint = `${name}|${normalizedPhone}|${prefDate}|${dept}|${message}`;
+            if (fingerprint === lastSubmittedFingerprint && (Date.now() - lastSubmittedTime) < 60000) {
+                setStatus('This appointment request was already submitted. Please call 95665 66205 if you need to update it.', 'error');
+                return;
+            }
+
+            const formData = new FormData(form);
+            formData.set('Phone', normalizedPhone);
+            if (!email) formData.delete('email');
+
+            const originalHTML = submitBtn.innerHTML;
+            isSubmitting = true;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `${SVG_ICONS.loader} <span>Submitting Request...</span>`;
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                let payload = null;
+                try { payload = await response.json(); } catch (_) {}
+
+                const confirmed = response.ok && (!payload || (payload.success !== false && payload.success !== 'false'));
+                if (confirmed) {
+                    lastSubmittedFingerprint = fingerprint;
+                    lastSubmittedTime = Date.now();
+                    const okMsg = 'Appointment request received. Our hospital desk will contact you shortly to confirm your slot.';
+                    setStatus(okMsg, 'success');
+                    showToast(okMsg, 'success');
+                    form.reset();
                 } else {
-                    showToast('Submission failed. Please try again or call us directly.', 'error');
+                    const errMsg = (payload && payload.message)
+                        ? payload.message
+                        : 'Could not confirm booking submission. Please call +91 95665 66205 directly.';
+                    setStatus(errMsg, 'error');
+                    showToast(errMsg, 'error');
                 }
-            })
-            .catch(() => showToast('Network error. Please check your connection.', 'error'))
-            .finally(() => {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            });
+            } catch (_) {
+                const netMsg = 'Network error while submitting your request. Please call +91 95665 66205 directly.';
+                setStatus(netMsg, 'error');
+                showToast(netMsg, 'error');
+            } finally {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHTML;
+            }
         });
     }
 });
 
-// 8. PWA Service Worker Registration & Custom Install Prompt
+// 7. PWA Service Worker Registration
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js')
             .catch(err => console.error('PWA Service Worker registration failed:', err));
     });
 }
-
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-
-    try {
-        if (localStorage.getItem('amch_pwa_dismissed') === '1') return;
-    } catch (_) {}
-
-    const mountBanner = () => {
-        if (!deferredPrompt || document.getElementById('pwa-install-banner')) return;
-        const banner = document.createElement('div');
-        banner.id = 'pwa-install-banner';
-        banner.className = 'pwa-install-banner' + (window.scrollY > 260 ? ' visible' : '') + (window.scrollY > 800 ? ' shifted' : '');
-        banner.innerHTML = `
-            <img src="icons/icon-192.png" alt="Arockia Hospital" width="38" height="38">
-            <div class="pwa-install-info">
-                <div class="pwa-install-title">Install Arockia App</div>
-                <div class="pwa-install-sub">24/7 quick access</div>
-            </div>
-            <button id="pwa-install-btn" class="pwa-install-btn" type="button">Install</button>
-            <button id="pwa-close-btn" class="pwa-close-btn" type="button" aria-label="Close install banner">&times;</button>
-        `;
-        document.body.appendChild(banner);
-
-        document.getElementById('pwa-install-btn').addEventListener('click', async () => {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                await deferredPrompt.userChoice;
-                deferredPrompt = null;
-            }
-            banner.remove();
-        });
-
-        document.getElementById('pwa-close-btn').addEventListener('click', () => {
-            try { localStorage.setItem('amch_pwa_dismissed', '1'); } catch (_) {}
-            banner.remove();
-        });
-    };
-
-    mountBanner();
-});
