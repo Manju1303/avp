@@ -544,42 +544,6 @@ nav {
   display: block;
 }
 
-/* Clearly marked placeholder backgrounds for Slides 2-4 pending genuine hospital photos */
-.hero-slide--placeholder {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  padding: 24px clamp(16px, 3vw, 40px) 76px;
-}
-
-.hero-slide--emergency {
-  background: radial-gradient(circle at 78% 35%, rgba(198, 40, 40, 0.28) 0%, rgba(18, 51, 74, 0.96) 62%),
-              linear-gradient(135deg, #12334A 0%, #1d4968 55%, #087E83 100%);
-}
-
-.hero-slide--facilities {
-  background: radial-gradient(circle at 78% 35%, rgba(8, 126, 131, 0.42) 0%, rgba(18, 51, 74, 0.96) 65%),
-              linear-gradient(135deg, #0E2A3D 0%, #12334A 50%, #066165 100%);
-}
-
-.hero-slide--care {
-  background: radial-gradient(circle at 78% 35%, rgba(217, 168, 91, 0.22) 0%, rgba(18, 51, 74, 0.96) 62%),
-              linear-gradient(135deg, #12334A 0%, #087E83 100%);
-}
-
-.hero-placeholder-badge {
-  position: relative;
-  z-index: 3;
-  background: rgba(18, 51, 74, 0.78);
-  border: 1px solid rgba(220, 239, 235, 0.28);
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  backdrop-filter: blur(6px);
-}
-
 .hero-scrim {
   position: absolute;
   inset: 0;
@@ -2002,18 +1966,7 @@ footer {
 
   .hero-overlay-container {
     padding-top: 36px;
-    padding-bottom: 124px;
-  }
-
-  .hero-slide--placeholder {
-    align-items: flex-end;
-    justify-content: center;
-    padding: 16px 16px 76px;
-  }
-
-  .hero-placeholder-badge {
-    font-size: 11.5px;
-    text-align: center;
+    padding-bottom: 100px;
   }
 
   .hero-slider-btn {
