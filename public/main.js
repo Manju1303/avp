@@ -58,8 +58,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Scroll-triggered animations (pre-reveals 100px before viewport for zero scroll lag)
+    // 2. Scroll-triggered animations (GPU-composited smooth reveal)
     const revealElements = document.querySelectorAll(
+        '.section-title, .google-reviews-badge, ' +
         '.speciality-card, .dept-card, .facility-card, .affordable-card, ' +
         '.emergency-card, .elderly-feature, .why-card, .info-item, .tech-item, .testimonial-card'
     );
@@ -71,17 +72,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     const el = entry.target;
                     el.classList.add('visible');
                     observer.unobserve(el);
-                    setTimeout(() => { el.style.transitionDelay = ''; }, 500);
+                    setTimeout(() => { el.style.transitionDelay = ''; }, 650);
                 }
             });
         }, {
-            threshold: 0.04,
-            rootMargin: '0px 0px 100px 0px'
+            threshold: 0.05,
+            rootMargin: '0px 0px -20px 0px'
         });
 
         const cols = window.innerWidth > 1150 ? 4 : (window.innerWidth > 640 ? 2 : 1);
         revealElements.forEach((el, index) => {
-            el.style.transitionDelay = `${(index % cols) * 0.05}s`;
+            if (!el.classList.contains('section-title') && !el.classList.contains('google-reviews-badge')) {
+                el.style.transitionDelay = `${(index % cols) * 0.06}s`;
+            }
             observer.observe(el);
         });
     } else {
@@ -147,11 +150,13 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 5. Consolidated rAF-throttled Passive Scroll Handler (Header + Back-to-Top + ScrollSpy)
+    // 5. Consolidated rAF-throttled Passive Scroll Handler (Header + Floating Controls + ScrollSpy)
     const sections = Array.from(document.querySelectorAll('section[id]'));
     const navItems = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const whatsappFloat = document.querySelector('.whatsapp-float');
     let sectionOffsets = [];
     let lastScrolled = null;
+    let lastWhatsappVisible = null;
     let lastBackToTop = null;
     let lastActiveId = null;
     let scrollTicking = false;
@@ -175,10 +180,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        if (whatsappFloat) {
+            const showWhatsapp = y > 140;
+            if (showWhatsapp !== lastWhatsappVisible) {
+                whatsappFloat.classList.toggle('visible', showWhatsapp);
+                lastWhatsappVisible = showWhatsapp;
+            }
+        }
+
         const showBackToTop = y > 800;
         if (showBackToTop !== lastBackToTop) {
             backToTop.classList.toggle('visible', showBackToTop);
             lastBackToTop = showBackToTop;
+        }
+
+        const pwaBanner = document.getElementById('pwa-install-banner');
+        if (pwaBanner) {
+            pwaBanner.classList.toggle('visible', y > 260);
+            pwaBanner.classList.toggle('shifted', showBackToTop);
         }
 
         const spyY = y + 180;
@@ -306,11 +325,11 @@ window.addEventListener('beforeinstallprompt', (e) => {
         if (localStorage.getItem('amch_pwa_dismissed') === '1') return;
     } catch (_) {}
 
-    const showBanner = () => {
+    const mountBanner = () => {
         if (!deferredPrompt || document.getElementById('pwa-install-banner')) return;
         const banner = document.createElement('div');
         banner.id = 'pwa-install-banner';
-        banner.className = 'pwa-install-banner';
+        banner.className = 'pwa-install-banner' + (window.scrollY > 260 ? ' visible' : '') + (window.scrollY > 800 ? ' shifted' : '');
         banner.innerHTML = `
             <img src="icons/icon-192.png" alt="Arockia Hospital" width="38" height="38">
             <div class="pwa-install-info">
@@ -337,16 +356,5 @@ window.addEventListener('beforeinstallprompt', (e) => {
         });
     };
 
-    // Delay until user scrolls past hero so it never covers hero/stats on initial load
-    const onScrollShow = () => {
-        if (window.scrollY > 300) {
-            window.removeEventListener('scroll', onScrollShow);
-            showBanner();
-        }
-    };
-    if (window.scrollY > 300) {
-        showBanner();
-    } else {
-        window.addEventListener('scroll', onScrollShow, { passive: true });
-    }
+    mountBanner();
 });

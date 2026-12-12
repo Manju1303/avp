@@ -1,10 +1,10 @@
-const CACHE_NAME = 'arockia-hospital-pwa-v3';
+const CACHE_NAME = 'arockia-hospital-pwa-v4';
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/style.css?v=3.3',
-  '/main.js?v=1.2',
+  '/style.css?v=3.4',
+  '/main.js?v=1.3',
   '/manifest.json',
   '/logo.jpeg',
   '/icons/icon-192.png',
